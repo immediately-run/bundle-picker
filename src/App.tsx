@@ -55,11 +55,10 @@ function Chrome({ title, sub, done, children }: { title: string; sub: ReactNode;
 }
 
 export default function App() {
-  // The invocation arrives as a host→frame `task-input` push whose delivery is
-  // observed-unreliable at mount (site-main's taskInputDelivery, R3-550 — the
-  // replayable poll is R3-787). Read it reactively (`useTaskInput`, the SDK's
-  // hook for exactly this) so a delivery landing after first render still
-  // reaches the UI; a one-shot `getTaskInput()` in a useMemo froze `kinds` at
+  // The invocation is the host's answer to the poll the SDK sends as its task
+  // module loads (R3-787), so it always lands after that read. Read it reactively
+  // (`useTaskInput`, the SDK's hook for exactly this) so an answer landing after
+  // first render still reaches the UI; a one-shot `getTaskInput()` in a useMemo froze `kinds` at
   // [] forever and rendered every marker-bearing directory unpickable (found
   // live on the venue, R3-518's round-trip 2026-09-29).
   const input = useTaskInput();
